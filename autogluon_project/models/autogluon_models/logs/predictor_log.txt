@@ -1,0 +1,84 @@
+Beginning AutoGluon training...
+AutoGluon will save models to 'C:\Users\ivans\Desktop\autogluon_project\autogluon_models'
+=================== System Info ===================
+AutoGluon Version:  1.6.3
+Python Version:     3.10.22
+Operating System:   Windows
+Platform Machine:   AMD64
+Platform Version:   10.0.26200
+CPU Count:          12
+Pytorch Version:    2.13.0+cpu
+CUDA Version:       CUDA is not available
+GPU Memory:         
+Total GPU Memory:   Free: 0.00 GB, Allocated: 0.00 GB, Total: 0.00 GB
+GPU Count:          0
+Memory Avail:       4.16 GB / 15.27 GB (27.2%)
+Disk Space Avail:   258.74 GB / 447.46 GB (57.8%)
+===================================================
+Setting presets to: medium_quality
+
+Fitting with arguments:
+{'enable_ensemble': True,
+ 'eval_metric': MAE,
+ 'hyperparameters': 'light',
+ 'known_covariates_names': [],
+ 'num_val_windows': 3,
+ 'prediction_length': 24,
+ 'quantile_levels': [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+ 'random_seed': 123,
+ 'refit_every_n_windows': 1,
+ 'refit_full': False,
+ 'skip_model_selection': False,
+ 'target': 'target',
+ 'verbosity': 2}
+
+Inferred time series frequency: 'h'
+Provided train_data has 5496 rows, 3 time series. Median time series length is 1832 (min=1832, max=1832). 
+
+Provided data contains following columns:
+	target: 'target'
+
+AutoGluon will gauge predictive performance using evaluation metric: 'MAE'
+	This metric's sign has been flipped to adhere to being higher_is_better. The metric score can be multiplied by -1 to get the metric value.
+===================================================
+
+Starting training. Start time is 2026-11-29 16:57:51
+Models that will be trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta', 'Chronos2', 'Toto2']
+Training timeseries model SeasonalNaive. 
+	-1.2873       = Validation score (-MAE)
+	6.44    s     = Training runtime
+	0.03    s     = Validation (prediction) runtime
+Training timeseries model RecursiveTabular. 
+	-1.1291       = Validation score (-MAE)
+	5.03    s     = Training runtime
+	0.11    s     = Validation (prediction) runtime
+Training timeseries model DirectTabular. 
+	-0.9999       = Validation score (-MAE)
+	6.94    s     = Training runtime
+	0.08    s     = Validation (prediction) runtime
+Training timeseries model ETS. 
+	-1.0617       = Validation score (-MAE)
+	3.38    s     = Training runtime
+	0.32    s     = Validation (prediction) runtime
+Training timeseries model Theta. 
+	-1.0787       = Validation score (-MAE)
+	0.59    s     = Training runtime
+	0.25    s     = Validation (prediction) runtime
+Training timeseries model Chronos2. 
+	-0.8611       = Validation score (-MAE)
+	12.48   s     = Training runtime
+	0.20    s     = Validation (prediction) runtime
+Training timeseries model Toto2. 
+	-0.8287       = Validation score (-MAE)
+	1.86    s     = Training runtime
+	0.04    s     = Validation (prediction) runtime
+Fitting 1 ensemble(s), in 1 layers.
+Training ensemble model WeightedEnsemble. 
+	Ensemble weights: {'Theta': 0.15, 'Toto2': 0.85}
+	-0.8205       = Validation score (-MAE)
+	0.95    s     = Training runtime
+	0.30    s     = Validation (prediction) runtime
+Training complete. Models trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta', 'Chronos2', 'Toto2', 'WeightedEnsemble']
+Total runtime: 39.80 s
+Best model: WeightedEnsemble
+Best model score: -0.8205
