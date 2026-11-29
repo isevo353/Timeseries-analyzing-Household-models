@@ -10,6 +10,14 @@ weight_files = sorted(glob.glob("../results/backtest/weights_*.csv") +
 if not weight_files:
     print("Нет файлов weights_*.csv. Сначала запусти run_aggregators.py и run_aggregators_test.py")
 else:
+    regime_data = pd.read_csv("../data/synthetic_data.csv", parse_dates=["timestamp"])
+    regime_data = regime_data[regime_data["item_id"] == "regime"].sort_values("timestamp")
+    # t <= N - 72 остаётся в первом режиме; первый шаг второго режима — N - 71.
+    regime_switch_time = regime_data["timestamp"].iloc[-71]
+
+    external_regime = pd.read_csv("../data/test.csv", parse_dates=["timestamp"])
+    external_regime = external_regime[external_regime["item_id"] == "regime"].sort_values("timestamp")
+
     for file in weight_files:
         df = pd.read_csv(file, index_col=0, parse_dates=True)
 
@@ -27,17 +35,28 @@ else:
             item, method = parts[0], parts[1]
 
         plt.figure(figsize=(12, 5))
+
+        # На внешнем графике веса относятся только к последним 24 часам 168-часового test-блока.
+        if split == "external" and item == "regime":
+            plt.axvspan(
+                df.index[0], df.index[-1],
+                color="gray", alpha=0.12,
+                label="Окно весов (последние 24 ч)",
+            )
+            plt.axvline(
+                x=regime_switch_time, color="red", linestyle="--",
+                alpha=0.8, zorder=4, label="Фактическая смена режима",
+            )
+            plt.xlim(external_regime["timestamp"].iloc[0], external_regime["timestamp"].iloc[-1])
+
         for col in df.columns:
             plt.plot(df.index, df[col], label=col, linewidth=2)
 
-        # Вертикальная линия в момент смены режима (36-й час для backtest)
-        if item == "regime" and len(df) >= 37:
-            switch_time = df.index[36]
-            plt.axvline(x=switch_time, color="red", linestyle="--",
-                        alpha=0.7, label="Смена режима")
-
         plt.title(f"Веса: {method} | ряд {item} | {split}")
-        plt.xlabel("Время")
+        if split == "external" and item == "regime":
+            plt.xlabel("Время (168-часовой test-блок; веса показаны для последних 24 ч)")
+        else:
+            plt.xlabel("Время")
         plt.ylabel("Вес эксперта")
         plt.legend(loc="upper right", fontsize=8)
         plt.grid(alpha=0.3)
