@@ -47,14 +47,14 @@ else:
                 x=regime_switch_time, color="red", linestyle="--",
                 alpha=0.8, zorder=4, label="Фактическая смена режима",
             )
-            plt.xlim(external_regime["timestamp"].iloc[0], external_regime["timestamp"].iloc[-1])
+            plt.xlim(regime_switch_time, external_regime["timestamp"].iloc[-1])
 
         for col in df.columns:
             plt.plot(df.index, df[col], label=col, linewidth=2)
 
         plt.title(f"Веса: {method} | ряд {item} | {split}")
         if split == "external" and item == "regime":
-            plt.xlabel("Время (168-часовой test-блок; веса показаны для последних 24 ч)")
+            plt.xlabel("Время (от смены режима до конца test-блока; веса показаны для последних 24 ч)")
         else:
             plt.xlabel("Время")
         plt.ylabel("Вес эксперта")
