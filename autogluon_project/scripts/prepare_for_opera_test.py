@@ -6,8 +6,7 @@ with open("../results/external/test_predictions.pkl", "rb") as f:
 with open("../results/external/test_tail_targets.pkl", "rb") as f:
     test_tail = pickle.load(f)
 
-model_names = ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular',
-               'ETS', 'Theta', 'Chronos2', 'Toto2']
+model_names = [name for name in test_preds if name != "WeightedEnsemble"]
 
 items = ["ar1", "trend_season", "regime"]
 

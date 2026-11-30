@@ -5,8 +5,7 @@ import numpy as np
 with open("../backtest_predictions.pkl", "rb") as f:
     backtest_preds = pickle.load(f)
 
-model_names = ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular',
-               'ETS', 'Theta', 'Chronos2', 'Toto2']
+model_names = [name for name in backtest_preds if name != "WeightedEnsemble"]
 
 # Истина лежит в train.csv — на тех же датах, что и валидационные окна
 train_df = pd.read_csv("../data/train.csv", parse_dates=["timestamp"])

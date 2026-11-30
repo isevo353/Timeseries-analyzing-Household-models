@@ -4,8 +4,7 @@ from autogluon.timeseries import TimeSeriesPredictor, TimeSeriesDataFrame
 
 predictor = TimeSeriesPredictor.load("../models/autogluon_models")
 
-model_names = ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular',
-               'ETS', 'Theta', 'Chronos2', 'Toto2', 'WeightedEnsemble']
+model_names = predictor.model_names()
 
 test_df = pd.read_csv("../data/test.csv", parse_dates=["timestamp"])
 
