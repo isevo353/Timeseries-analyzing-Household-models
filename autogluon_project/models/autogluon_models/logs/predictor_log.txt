@@ -1,32 +1,26 @@
 Beginning AutoGluon training...
-AutoGluon will save models to '/workspaces/Timeseries-analyzing-Household-models/isevo353/Timeseries-analyzing-Household-models/autogluon_project/models/autogluon_models'
+AutoGluon will save models to 'C:\Users\ivans\Documents\GitHub\Timeseries-analyzing-Household-models\autogluon_project\models\autogluon_models'
 =================== System Info ===================
 AutoGluon Version:  1.6.3
-Python Version:     3.12.3
-Operating System:   Linux
-Platform Machine:   x86_64
-Platform Version:   #1 SMP Fri Nov  6 14:25:11 UTC 2026
-CPU Count:          2
-Pytorch Version:    2.13.0+cu130
+Python Version:     3.10.22
+Operating System:   Windows
+Platform Machine:   AMD64
+Platform Version:   10.0.26200
+CPU Count:          12
+Pytorch Version:    2.13.0+cpu
 CUDA Version:       CUDA is not available
-GPU Memory:
+GPU Memory:         
 Total GPU Memory:   Free: 0.00 GB, Allocated: 0.00 GB, Total: 0.00 GB
 GPU Count:          0
-Memory Avail:       6.03 GB / 7.46 GB (80.8%)
-Disk Space Avail:   3.55 GB / 18.16 GB (19.6%)
-	WARNING: Available disk space is low and there is a risk that AutoGluon will run out of disk during fit, causing an exception.
-	We recommend a minimum available disk space of 10 GB, and large datasets may require more.
+Memory Avail:       4.35 GB / 15.27 GB (28.5%)
+Disk Space Avail:   258.51 GB / 447.46 GB (57.8%)
 ===================================================
 Setting presets to: medium_quality
 
 Fitting with arguments:
 {'enable_ensemble': True,
  'eval_metric': MAE,
- 'hyperparameters': {'DirectTabular': {},
-                     'ETS': {},
-                     'RecursiveTabular': {},
-                     'SeasonalNaive': {},
-                     'Theta': {}},
+ 'hyperparameters': 'light',
  'known_covariates_names': [],
  'num_val_windows': 3,
  'prediction_length': 24,
@@ -39,7 +33,7 @@ Fitting with arguments:
  'verbosity': 2}
 
 Inferred time series frequency: 'h'
-Provided train_data has 5496 rows, 3 time series. Median time series length is 1832 (min=1832, max=1832).
+Provided train_data has 5496 rows, 3 time series. Median time series length is 1832 (min=1832, max=1832). 
 
 Provided data contains following columns:
 	target: 'target'
@@ -48,35 +42,43 @@ AutoGluon will gauge predictive performance using evaluation metric: 'MAE'
 	This metric's sign has been flipped to adhere to being higher_is_better. The metric score can be multiplied by -1 to get the metric value.
 ===================================================
 
-Starting training. Start time is 2026-11-30 14:09:13
-Models that will be trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta']
-Training timeseries model SeasonalNaive.
+Starting training. Start time is 2026-11-30 18:08:30
+Models that will be trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta', 'Chronos2', 'Toto2']
+Training timeseries model SeasonalNaive. 
 	-0.6863       = Validation score (-MAE)
-	1.40    s     = Training runtime
-	0.02    s     = Validation (prediction) runtime
-Training timeseries model RecursiveTabular.
-	-0.5429       = Validation score (-MAE)
-	7.50    s     = Training runtime
-	0.06    s     = Validation (prediction) runtime
-Training timeseries model DirectTabular.
-	-0.6147       = Validation score (-MAE)
-	4.67    s     = Training runtime
+	6.05    s     = Training runtime
 	0.04    s     = Validation (prediction) runtime
-Training timeseries model ETS.
+Training timeseries model RecursiveTabular. 
+	-0.5429       = Validation score (-MAE)
+	8.21    s     = Training runtime
+	0.19    s     = Validation (prediction) runtime
+Training timeseries model DirectTabular. 
+	-0.6147       = Validation score (-MAE)
+	4.83    s     = Training runtime
+	0.11    s     = Validation (prediction) runtime
+Training timeseries model ETS. 
 	-0.5441       = Validation score (-MAE)
-	1.40    s     = Training runtime
-	0.45    s     = Validation (prediction) runtime
-Training timeseries model Theta.
+	5.34    s     = Training runtime
+	0.64    s     = Validation (prediction) runtime
+Training timeseries model Theta. 
 	-0.5567       = Validation score (-MAE)
-	0.42    s     = Training runtime
-	0.18    s     = Validation (prediction) runtime
+	0.69    s     = Training runtime
+	0.23    s     = Validation (prediction) runtime
+Training timeseries model Chronos2. 
+	-0.4496       = Validation score (-MAE)
+	26.55   s     = Training runtime
+	0.20    s     = Validation (prediction) runtime
+Training timeseries model Toto2. 
+	-0.4312       = Validation score (-MAE)
+	2.03    s     = Training runtime
+	0.05    s     = Validation (prediction) runtime
 Fitting 1 ensemble(s), in 1 layers.
-Training ensemble model WeightedEnsemble.
-	Ensemble weights: {'DirectTabular': 0.19, 'ETS': 0.12, 'RecursiveTabular': 0.33, 'SeasonalNaive': 0.02, 'Theta': 0.34}
-	-0.4974       = Validation score (-MAE)
-	0.24    s     = Training runtime
-	0.74    s     = Validation (prediction) runtime
-Training complete. Models trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta', 'WeightedEnsemble']
-Total runtime: 16.63 s
+Training ensemble model WeightedEnsemble. 
+	Ensemble weights: {'ETS': 0.16, 'Theta': 0.04, 'Toto2': 0.8}
+	-0.4241       = Validation score (-MAE)
+	1.24    s     = Training runtime
+	0.93    s     = Validation (prediction) runtime
+Training complete. Models trained: ['SeasonalNaive', 'RecursiveTabular', 'DirectTabular', 'ETS', 'Theta', 'Chronos2', 'Toto2', 'WeightedEnsemble']
+Total runtime: 57.74 s
 Best model: WeightedEnsemble
-Best model score: -0.4974
+Best model score: -0.4241

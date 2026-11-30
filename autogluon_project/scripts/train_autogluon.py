@@ -1,14 +1,7 @@
 from autogluon.timeseries import TimeSeriesPredictor, TimeSeriesDataFrame
 import pandas as pd
 
-MODEL_HYPERPARAMETERS = {
-    "SeasonalNaive": {},
-    "RecursiveTabular": {},
-    "DirectTabular": {},
-    "ETS": {},
-    "Theta": {},
-}
-
+# Читаем данные
 train_df = pd.read_csv("../data/train.csv", parse_dates=["timestamp"])
 
 train_data = TimeSeriesDataFrame.from_data_frame(
@@ -17,6 +10,7 @@ train_data = TimeSeriesDataFrame.from_data_frame(
     timestamp_column="timestamp"
 )
 
+# Создаем предиктор. Убрали hyperparameters, чтобы AutoGluon сам выбрал модели!
 predictor = TimeSeriesPredictor(
     prediction_length=24,       # горизонт: сутки вперёд
     target="target",
@@ -25,7 +19,6 @@ predictor = TimeSeriesPredictor(
 ).fit(
     train_data,
     presets="medium_quality",
-    hyperparameters=MODEL_HYPERPARAMETERS,
     num_val_windows=3           # 3 окна backtesting
 )
 
