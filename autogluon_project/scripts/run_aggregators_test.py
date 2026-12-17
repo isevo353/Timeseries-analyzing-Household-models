@@ -56,11 +56,9 @@ for item in items:
             "MAE": mean_absolute_error(y, hedge_preds),
             "RMSE": np.sqrt(mean_squared_error(y, hedge_preds))
         }
-        # Сохраняем веса только для eta=2.0 — лучший на внешнем тесте
-        if eta == 2.0:
-            pd.DataFrame(
-                hedge_w, index=experts_df.index, columns=experts_df.columns
-            ).to_csv(f"../results/external/weights_test_{item}_Hedge_eta{eta}.csv")
+        pd.DataFrame(
+            hedge_w, index=experts_df.index, columns=experts_df.columns
+        ).to_csv(f"../results/external/weights_test_{item}_Hedge_eta{eta}.csv")
 
     # --- opera с сохранением весов ---
     for model_name in ["MLpol", "BOA", "MLprod"]:

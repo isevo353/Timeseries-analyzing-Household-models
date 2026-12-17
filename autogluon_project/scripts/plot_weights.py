@@ -2,14 +2,27 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import glob
 import os
+import argparse
 
-# Ищем файлы с весами в правильных папках
-weight_files = sorted(glob.glob("../results/backtest/weights_*.csv") + 
-                      glob.glob("../results/external/weights_*.csv"))
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--external-only",
+    action="store_true",
+    help="Построить графики только для внешнего теста.",
+)
+args = parser.parse_args()
+
+weight_patterns = ["../results/external/weights_*.csv"]
+if not args.external_only:
+    weight_patterns.insert(0, "../results/backtest/weights_*.csv")
+weight_files = sorted(
+    file for pattern in weight_patterns for file in glob.glob(pattern)
+)
 
 if not weight_files:
     print("Нет файлов weights_*.csv. Сначала запусти run_aggregators.py и run_aggregators_test.py")
 else:
+    items = ["ar1", "trend_season", "regime"]
     regime_data = pd.read_csv("../data/synthetic_data.csv", parse_dates=["timestamp"])
     regime_data = regime_data[regime_data["item_id"] == "regime"].sort_values("timestamp")
     # t <= N - 72 остаётся в первом режиме; первый шаг второго режима — N - 71.
@@ -26,13 +39,19 @@ else:
         
         # Парсим имя файла: weights_<item>_<method> или weights_test_<item>_<method>
         if filename.startswith("weights_test_"):
-            parts = filename.replace("weights_test_", "").split("_", 1)
+            remainder = filename.removeprefix("weights_test_")
             split = "external"
-            item, method = parts[0], parts[1]
         else:
-            parts = filename.replace("weights_", "").split("_", 1)
+            remainder = filename.removeprefix("weights_")
             split = "backtest"
-            item, method = parts[0], parts[1]
+        item = next(
+            (candidate for candidate in items if remainder.startswith(f"{candidate}_")),
+            None,
+        )
+        if item is None:
+            print(f"Пропускаем файл с неизвестным рядом: {filename}")
+            continue
+        method = remainder[len(item) + 1:]
 
         plt.figure(figsize=(12, 5))
 
@@ -67,7 +86,7 @@ else:
             out_name = f"../results/backtest/plots/plot_{split}_{item}_{method}.png"
         else:
             out_name = f"../results/external/plots/plot_{split}_{item}_{method}.png"
-            
+        os.makedirs(os.path.dirname(out_name), exist_ok=True)
         plt.savefig(out_name, dpi=120)
         plt.close()
         print(f"Сохранено: {out_name}")
